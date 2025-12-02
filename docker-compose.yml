@@ -1,0 +1,16 @@
+# docker-compose.yml для существующего контейнера postgres2
+
+version: '3.8'
+
+services:
+  # Используем уже существующий контейнер postgres2
+  # Он запущен с портом 5433
+  postgres:
+    image: postgres:17
+    container_name: postgres2  # Точное имя существующего контейнера
+    # Данные уже в контейнере, нам не нужно ничего создавать
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_PASSWORD: password
+    # Не создаём volume, используем существующий
