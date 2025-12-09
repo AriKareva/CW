@@ -3,8 +3,10 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import DBConnection as Connection
 from app.security.dependencies import get_current_user
+# from .app.api.connections import get_connection
 from app.services.ml.entity_recognition import EntityRecognitionService
 import logging
+
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/normalization", tags=["normalization"])
@@ -55,4 +57,3 @@ async def process_domain_description(
     except Exception as e:
         logger.error(f"Ошибка обработки файла: {e}")
         raise HTTPException(status_code=500, detail=str(e))
-
