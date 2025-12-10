@@ -330,3 +330,129 @@ async def get_related_tables(
         raise HTTPException(status_code=500, detail=str(e))
     finally:
         user_conn.disconnect()
+
+
+@router.get("/{connection_id}/schemas/{schema_name}/tables/{table_name}/columns")
+async def get_table_columns(
+    connection_id: int, 
+    schema_name: str,
+    table_name: str,
+    db: Session = Depends(get_db)
+):
+    """Получить колонки таблицы"""
+    conn = db.query(Connection).filter(Connection.id == connection_id).first()
+    if not conn:
+        raise HTTPException(status_code=404, detail="Подключение не найдено")
+    
+    try:
+        pg_conn = psycopg2.connect(
+            host=conn.host,
+            port=conn.port,
+            database=conn.database,
+            user=conn.username,
+            password=conn.password_encrypted
+        )
+        cursor = pg_conn.cursor()
+        
+        cursor.execute(f"""
+            SELECT column_name, data_type, is_nullable, column_default
+            FROM information_schema.columns
+            WHERE table_schema = %s AND table_name = %s
+            ORDER BY ordinal_position
+        """, (schema_name, table_name))
+        
+        columns = [
+            {
+                'name': row[0],
+                'type': row[1],
+                'nullable': row[2] == 'YES',
+                'primary_key': False,
+                'unique': False
+            }
+            for row in cursor.fetchall()
+        ]
+        
+        # Получаем primary key
+        cursor.execute(f"""
+            SELECT column_name
+            FROM information_schema.table_constraints AS tc
+            JOIN information_schema.key_column_usage AS kcu
+              ON tc.constraint_name = kcu.constraint_name
+            WHERE tc.constraint_type = 'PRIMARY KEY' 
+            AND tc.table_schema = %s
+            AND tc.table_name = %s
+        """, (schema_name, table_name))
+        
+        pk_columns = {row[0] for row in cursor.fetchall()}
+        for col in columns:
+            if col['name'] in pk_columns:
+                col['primary_key'] = True
+        
+        cursor.close()
+        pg_conn.close()
+        
+        return {
+            'status': 'success',
+            'columns': columns
+        }
+    
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/{connection_id}/schemas/{schema_name}/relationships")
+async def get_schema_relationships(
+    connection_id: int, 
+    schema_name: str,
+    db: Session = Depends(get_db)
+):
+    """Получить связи между таблицами (FK)"""
+    conn = db.query(Connection).filter(Connection.id == connection_id).first()
+    if not conn:
+        raise HTTPException(status_code=404, detail="Подключение не найдено")
+    
+    try:
+        pg_conn = psycopg2.connect(
+            host=conn.host,
+            port=conn.port,
+            database=conn.database,
+            user=conn.username,
+            password=conn.password_encrypted
+        )
+        cursor = pg_conn.cursor()
+        
+        cursor.execute(f"""
+            SELECT 
+                tc.table_name as from_table,
+                kcu.column_name as from_column,
+                ccu.table_name as to_table,
+                ccu.column_name as to_column
+            FROM information_schema.table_constraints AS tc
+            JOIN information_schema.key_column_usage AS kcu
+              ON tc.constraint_name = kcu.constraint_name
+            JOIN information_schema.constraint_column_usage AS ccu
+              ON ccu.constraint_name = tc.constraint_name
+            WHERE tc.constraint_type = 'FOREIGN KEY'
+            AND tc.table_schema = %s
+        """, (schema_name,))
+        
+        relationships = [
+            {
+                'from_table': row[0],
+                'from_column': row[1],
+                'to_table': row[2],
+                'to_column': row[3]
+            }
+            for row in cursor.fetchall()
+        ]
+        
+        cursor.close()
+        pg_conn.close()
+        
+        return {
+            'status': 'success',
+            'relationships': relationships
+        }
+    
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
