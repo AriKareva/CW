@@ -1,0 +1,29 @@
+[
+    {
+      "id": "1",
+      "name": "Подключение 1",
+      "type": "Relational",
+      "database": "MySQL",
+      "host": "localhost",
+      "port": 3306,
+      "username": "root"
+    },
+    {
+      "id": "2",
+      "name": "Подключение 2",
+      "type": "Relational",
+      "database": "PostgreSQL",
+      "host": "localhost",
+      "port": 5432,
+      "username": "postgres"
+    },
+    {
+      "id": "3",
+      "name": "Подключение 3",
+      "type": "Non-Relational",
+      "database": "MongoDB",
+      "host": "localhost",
+      "port": 27017,
+      "username": "admin"
+    }
+  ]

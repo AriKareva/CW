@@ -1,0 +1,30 @@
+[
+    {
+      "id": "101",
+      "name": "Нормализация",
+      "type": "normalization",
+      "dataSourceId": "1",
+      "tables": ["t1", "t12"],
+      "status": "in-work",
+      "createdAt": "2025-03-01T10:00:00Z",
+      "documentName": "document1.txt"
+    },
+    {
+      "id": "102",
+      "name": "Оптимизация хранения данных",
+      "type": "optimization",
+      "dataSourceId": "3",
+      "tables": ["tbl213"],
+      "status": "paused",
+      "createdAt": "2025-03-01T11:30:00Z"
+    },
+    {
+      "id": "103",
+      "name": "Нормализация Атрибутов",
+      "type": "attribute_normalization",
+      "dataSourceId": "3",
+      "tables": ["tbl213"],
+      "status": "completed",
+      "createdAt": "2025-03-01T12:15:00Z"
+    }
+  ]
