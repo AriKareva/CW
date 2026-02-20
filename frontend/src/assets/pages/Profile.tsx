@@ -54,10 +54,9 @@ const Profile: React.FC = () => {
         <form onSubmit={handleSubmit(onSubmit)}>
           <Input label="Имя пользователя" {...register('username')} error={errors.username?.message} />
           <Input label="Почта" {...register('email')} error={errors.email?.message} />
-          <Input label="Новый пароль (оставьте пустым, если не меняете)" type="password" {...register('password')} error={errors.password?.message} />
-          
+
           <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
-            <Button type="submit">Сохранить изменения</Button>
+            {/* <Button type="submit">Сохранить изменения</Button> */}
             <Button variant="outline" onClick={openUserGuide}>Руководство пользователя</Button>
             <Button variant="danger" onClick={handleLogout}>Выйти</Button>
           </div>

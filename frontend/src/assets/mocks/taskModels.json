@@ -1,0 +1,393 @@
+{
+  "task-123": {
+    "original": [
+      { "column": "id", "type": "int", "nullable": "NO", "description": "Primary key" },
+      { "column": "name", "type": "varchar(255)", "nullable": "YES", "description": "User name" },
+      { "column": "email", "type": "varchar(255)", "nullable": "NO", "description": "Email address" }
+    ],
+    "copy": [
+      { "column": "id", "type": "int", "nullable": "NO", "description": "Primary key" },
+      { "column": "full_name", "type": "varchar(255)", "nullable": "YES", "description": "Full name" },
+      { "column": "email_address", "type": "varchar(255)", "nullable": "NO", "description": "Email" },
+      { "column": "created_at", "type": "timestamp", "nullable": "YES", "description": "Creation time" }
+    ]
+  },
+  "task-456": {
+    "original": [
+      { "column": "product_id", "type": "int", "nullable": "NO", "description": "Product ID" },
+      { "column": "product_name", "type": "varchar(100)", "nullable": "NO", "description": "Name" },
+      { "column": "price", "type": "decimal(10,2)", "nullable": "YES", "description": "Price" }
+    ],
+    "copy": [
+      { "column": "product_id", "type": "int", "nullable": "NO", "description": "ID" },
+      { "column": "name", "type": "varchar(100)", "nullable": "NO", "description": "Product name" },
+      { "column": "unit_price", "type": "decimal(10,2)", "nullable": "YES", "description": "Price" },
+      { "column": "category", "type": "varchar(50)", "nullable": "YES", "description": "Category" }
+    ]
+  },
+  "task-789": {
+    "original": {
+      "tables": [
+        {
+          "name": "users",
+          "primaryKey": "user_id",
+          "columns": [
+            { "column": "user_id", "type": "int", "nullable": "NO", "description": "Primary key" },
+            { "column": "name", "type": "varchar(255)", "nullable": "YES", "description": "User name" }
+          ]
+        },
+        {
+          "name": "orders",
+          "primaryKey": "order_id",
+          "columns": [
+            { "column": "order_id", "type": "int", "nullable": "NO", "description": "Order ID" },
+            {
+              "column": "user",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to users",
+              "foreignKey": {
+                "table": "users",
+                "column": "user_id",
+                "cardinality": ["1", "*"]
+              }
+            },
+            { "column": "amount", "type": "decimal(10,2)", "nullable": "YES", "description": "Order amount" }
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "tables": [
+        {
+          "name": "users",
+          "primaryKey": "user_id",
+          "columns": [
+            { "column": "user_id", "type": "int", "nullable": "NO", "description": "Primary key" },
+            { "column": "full_name", "type": "varchar(255)", "nullable": "YES", "description": "Full name" }
+          ]
+        },
+        {
+          "name": "orders",
+          "primaryKey": "order_id",
+          "columns": [
+            { "column": "order_id", "type": "int", "nullable": "NO", "description": "Order ID" },
+            {
+              "column": "user_id",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to users",
+              "foreignKey": {
+                "table": "users",
+                "column": "user_id",
+                "cardinality": ["1", "*"]
+              }
+            },
+            { "column": "total_amount", "type": "decimal(10,2)", "nullable": "YES", "description": "Total amount" }
+          ]
+        },
+        {
+          "name": "order_items",
+          "primaryKey": "item_id",
+          "columns": [
+            { "column": "item_id", "type": "int", "nullable": "NO", "description": "Item ID" },
+            {
+              "column": "order_id",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to orders",
+              "foreignKey": {
+                "table": "orders",
+                "column": "order_id",
+                "cardinality": ["1", "*"]
+              }
+            },
+            { "column": "product_name", "type": "varchar(255)", "nullable": "YES", "description": "Product name" }
+          ]
+        }
+      ]
+    }
+  },
+  "task-999": {
+    "original": {
+      "tables": [
+        {
+          "name": "departments",
+          "primaryKey": "dept_id",
+          "columns": [
+            { "column": "dept_id", "type": "int", "nullable": "NO", "description": "Department ID" },
+            { "column": "dept_name", "type": "varchar(100)", "nullable": "NO", "description": "Department name" }
+          ]
+        },
+        {
+          "name": "employees",
+          "primaryKey": "emp_id",
+          "columns": [
+            { "column": "emp_id", "type": "int", "nullable": "NO", "description": "Employee ID" },
+            { "column": "first_name", "type": "varchar(50)", "nullable": "YES", "description": "First name" },
+            { "column": "last_name", "type": "varchar(50)", "nullable": "YES", "description": "Last name" },
+            {
+              "column": "dept_id",
+              "type": "int",
+              "nullable": "YES",
+              "description": "Foreign key to departments",
+              "foreignKey": {
+                "table": "departments",
+                "column": "dept_id",
+                "cardinality": ["1", "*"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "projects",
+          "primaryKey": "project_id",
+          "columns": [
+            { "column": "project_id", "type": "int", "nullable": "NO", "description": "Project ID" },
+            { "column": "project_name", "type": "varchar(100)", "nullable": "NO", "description": "Project name" }
+          ]
+        },
+        {
+          "name": "employee_projects",
+          "primaryKey": "assignment_id",
+          "columns": [
+            { "column": "assignment_id", "type": "int", "nullable": "NO", "description": "Assignment ID" },
+            {
+              "column": "emp_id",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to employees",
+              "foreignKey": {
+                "table": "employees",
+                "column": "emp_id",
+                "cardinality": ["1", "*"]
+              }
+            },
+            {
+              "column": "project_id",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to projects",
+              "foreignKey": {
+                "table": "projects",
+                "column": "project_id",
+                "cardinality": ["1", "*"]
+              }
+            },
+            { "column": "hours", "type": "decimal(5,2)", "nullable": "YES", "description": "Hours worked" }
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "tables": [
+        {
+          "name": "departments",
+          "primaryKey": "dept_id",
+          "columns": [
+            { "column": "dept_id", "type": "int", "nullable": "NO", "description": "Department ID" },
+            { "column": "dept_name", "type": "varchar(100)", "nullable": "NO", "description": "Department name" }
+          ]
+        },
+        {
+          "name": "employees",
+          "primaryKey": "emp_id",
+          "columns": [
+            { "column": "emp_id", "type": "int", "nullable": "NO", "description": "Employee ID" },
+            { "column": "full_name", "type": "varchar(100)", "nullable": "YES", "description": "Full name" },
+            {
+              "column": "dept_id",
+              "type": "int",
+              "nullable": "YES",
+              "description": "Foreign key to departments",
+              "foreignKey": {
+                "table": "departments",
+                "column": "dept_id",
+                "cardinality": ["1", "*"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "projects",
+          "primaryKey": "project_id",
+          "columns": [
+            { "column": "project_id", "type": "int", "nullable": "NO", "description": "Project ID" },
+            { "column": "project_name", "type": "varchar(100)", "nullable": "NO", "description": "Project name" }
+          ]
+        },
+        {
+          "name": "assignments",
+          "primaryKey": "assignment_id",
+          "columns": [
+            { "column": "assignment_id", "type": "int", "nullable": "NO", "description": "Assignment ID" },
+            {
+              "column": "emp_id",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to employees",
+              "foreignKey": {
+                "table": "employees",
+                "column": "emp_id",
+                "cardinality": ["1", "*"]
+              }
+            },
+            {
+              "column": "project_id",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to projects",
+              "foreignKey": {
+                "table": "projects",
+                "column": "project_id",
+                "cardinality": ["1", "*"]
+              }
+            },
+            { "column": "hours_logged", "type": "decimal(5,2)", "nullable": "YES", "description": "Hours" }
+          ]
+        }
+      ]
+    }
+  },
+  "task-1000": {
+    "original": {
+      "tables": [
+        {
+          "name": "authors",
+          "primaryKey": "author_id",
+          "columns": [
+            { "column": "author_id", "type": "int", "nullable": "NO", "description": "Author ID" },
+            { "column": "name", "type": "varchar(100)", "nullable": "NO", "description": "Author name" }
+          ]
+        },
+        {
+          "name": "books",
+          "primaryKey": "book_id",
+          "columns": [
+            { "column": "book_id", "type": "int", "nullable": "NO", "description": "Book ID" },
+            { "column": "title", "type": "varchar(200)", "nullable": "NO", "description": "Book title" },
+            {
+              "column": "author_id",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to authors",
+              "foreignKey": {
+                "table": "authors",
+                "column": "author_id",
+                "cardinality": ["1", "*"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "publishers",
+          "primaryKey": "publisher_id",
+          "columns": [
+            { "column": "publisher_id", "type": "int", "nullable": "NO", "description": "Publisher ID" },
+            { "column": "publisher_name", "type": "varchar(100)", "nullable": "NO", "description": "Publisher name" }
+          ]
+        },
+        {
+          "name": "book_publishers",
+          "primaryKey": "id",
+          "columns": [
+            { "column": "id", "type": "int", "nullable": "NO", "description": "Primary key" },
+            {
+              "column": "book_id",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to books",
+              "foreignKey": {
+                "table": "books",
+                "column": "book_id",
+                "cardinality": ["1", "*"]
+              }
+            },
+            {
+              "column": "publisher_id",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to publishers",
+              "foreignKey": {
+                "table": "publishers",
+                "column": "publisher_id",
+                "cardinality": ["1", "*"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "tables": [
+        {
+          "name": "authors",
+          "primaryKey": "author_id",
+          "columns": [
+            { "column": "author_id", "type": "int", "nullable": "NO", "description": "Author ID" },
+            { "column": "full_name", "type": "varchar(100)", "nullable": "NO", "description": "Full name" },
+            { "column": "email", "type": "varchar(100)", "nullable": "YES", "description": "Email" }
+          ]
+        },
+        {
+          "name": "books",
+          "primaryKey": "book_id",
+          "columns": [
+            { "column": "book_id", "type": "int", "nullable": "NO", "description": "Book ID" },
+            { "column": "title", "type": "varchar(200)", "nullable": "NO", "description": "Book title" },
+            {
+              "column": "author_id",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to authors",
+              "foreignKey": {
+                "table": "authors",
+                "column": "author_id",
+                "cardinality": ["1", "*"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "publishers",
+          "primaryKey": "publisher_id",
+          "columns": [
+            { "column": "publisher_id", "type": "int", "nullable": "NO", "description": "Publisher ID" },
+            { "column": "name", "type": "varchar(100)", "nullable": "NO", "description": "Publisher name" },
+            { "column": "country", "type": "varchar(50)", "nullable": "YES", "description": "Country" }
+          ]
+        },
+        {
+          "name": "book_publishers",
+          "primaryKey": "id",
+          "columns": [
+            { "column": "id", "type": "int", "nullable": "NO", "description": "Primary key" },
+            {
+              "column": "book_id",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to books",
+              "foreignKey": {
+                "table": "books",
+                "column": "book_id",
+                "cardinality": ["1", "*"]
+              }
+            },
+            {
+              "column": "publisher_id",
+              "type": "int",
+              "nullable": "NO",
+              "description": "Foreign key to publishers",
+              "foreignKey": {
+                "table": "publishers",
+                "column": "publisher_id",
+                "cardinality": ["1", "*"]
+              }
+            },
+            { "column": "publication_date", "type": "date", "nullable": "YES", "description": "Publication date" }
+          ]
+        }
+      ]
+    }
+  }
+}

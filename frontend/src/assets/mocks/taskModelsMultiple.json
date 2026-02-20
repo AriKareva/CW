@@ -1,0 +1,139 @@
+{
+    "task-123": {
+      "original": {
+        "tables": [
+          {
+            "name": "users",
+            "primaryKey": "id",
+            "columns": [
+                { "column": "id", "type": "int", "nullable": "NO", "description": "Primary key" },
+                { "column": "name", "type": "varchar(255)", "nullable": "YES", "description": "User name" },
+                { "column": "email", "type": "varchar(255)", "nullable": "NO", "description": "Email address" }
+            ]
+          }
+        ]
+      },
+      "copy": {
+        "tables": [
+          {
+            "name": "users",
+            "primaryKey": "id",
+            "columns": [
+                { "column": "id", "type": "int", "nullable": "NO", "description": "Primary key" },
+                { "column": "full_name", "type": "varchar(255)", "nullable": "YES", "description": "Full name" },
+                { "column": "email_address", "type": "varchar(255)", "nullable": "NO", "description": "Email" },
+                { "column": "created_at", "type": "timestamp", "nullable": "YES", "description": "Creation time" }
+            ]
+          }
+        ]
+      }
+    },
+    "task-456": {
+        "original": {
+          "tables": [
+            {
+              "name": "products",
+              "primaryKey": "product_id",
+              "columns": [
+                { "column": "product_id", "type": "int", "nullable": "NO", "description": "Product ID" },
+                { "column": "product_name", "type": "varchar(100)", "nullable": "NO", "description": "Name" },
+                { "column": "price", "type": "decimal(10,2)", "nullable": "YES", "description": "Price" }
+              ]
+            },
+            {
+              "name": "products",
+              "primaryKey": "product_id",
+              "columns": [
+                { "column": "product_id", "type": "int", "nullable": "NO", "description": "ID" },
+                { "column": "name", "type": "varchar(100)", "nullable": "NO", "description": "Product name" },
+                { "column": "unit_price", "type": "decimal(10,2)", "nullable": "YES", "description": "Price" },
+                { "column": "category", "type": "varchar(50)", "nullable": "YES", "description": "Category" }
+              ]
+            }
+          ]
+        },
+        "copy": {
+          "tables": [
+            {
+              "name": "users",
+              "primaryKey": "user_id",
+              "columns": [
+                { "column": "user_id", "type": "int", "nullable": "NO", "description": "Primary key" },
+                { "column": "full_name", "type": "varchar(255)", "nullable": "YES", "description": "Full name" }
+              ]
+            },
+            {
+              "name": "orders",
+              "primaryKey": "order_id",
+              "columns": [
+                { "column": "order_id", "type": "int", "nullable": "NO", "description": "Order ID" },
+                { "column": "user_id", "type": "int", "nullable": "NO", "description": "Foreign key to users", "foreignKey": { "table": "users", "column": "user_id" } },
+                { "column": "total_amount", "type": "decimal(10,2)", "nullable": "YES", "description": "Total amount" }
+              ]
+            },
+            {
+              "name": "order_items",
+              "primaryKey": "item_id",
+              "columns": [
+                { "column": "item_id", "type": "int", "nullable": "NO", "description": "Item ID" },
+                { "column": "order_id", "type": "int", "nullable": "NO", "description": "Foreign key to orders", "foreignKey": { "table": "orders", "column": "order_id" } },
+                { "column": "product_name", "type": "varchar(255)", "nullable": "YES", "description": "Product name" }
+              ]
+            }
+          ]
+        }
+      },
+      "task-789": {
+        "original": {
+          "tables": [
+            {
+              "name": "users",
+              "primaryKey": "user_id",
+              "columns": [
+                { "column": "user_id", "type": "int", "nullable": "NO", "description": "Primary key" },
+                { "column": "name", "type": "varchar(255)", "nullable": "YES", "description": "User name" }
+              ]
+            },
+            {
+              "name": "orders",
+              "primaryKey": "order_id",
+              "columns": [
+                { "column": "order_id", "type": "int", "nullable": "NO", "description": "Order ID" },
+                { "column": "user_id", "type": "int", "nullable": "NO", "description": "Foreign key to users", "foreignKey": { "table": "users", "column": "user_id" } },
+                { "column": "amount", "type": "decimal(10,2)", "nullable": "YES", "description": "Order amount" }
+              ]
+            }
+          ]
+        },
+        "copy": {
+          "tables": [
+            {
+              "name": "users",
+              "primaryKey": "user_id",
+              "columns": [
+                { "column": "user_id", "type": "int", "nullable": "NO", "description": "Primary key" },
+                { "column": "full_name", "type": "varchar(255)", "nullable": "YES", "description": "Full name" }
+              ]
+            },
+            {
+              "name": "orders",
+              "primaryKey": "order_id",
+              "columns": [
+                { "column": "order_id", "type": "int", "nullable": "NO", "description": "Order ID" },
+                { "column": "user_id", "type": "int", "nullable": "NO", "description": "Foreign key to users", "foreignKey": { "table": "users", "column": "user_id" } },
+                { "column": "total_amount", "type": "decimal(10,2)", "nullable": "YES", "description": "Total amount" }
+              ]
+            },
+            {
+              "name": "order_items",
+              "primaryKey": "item_id",
+              "columns": [
+                { "column": "item_id", "type": "int", "nullable": "NO", "description": "Item ID" },
+                { "column": "order_id", "type": "int", "nullable": "NO", "description": "Foreign key to orders", "foreignKey": { "table": "orders", "column": "order_id" } },
+                { "column": "product_name", "type": "varchar(255)", "nullable": "YES", "description": "Product name" }
+              ]
+            }
+          ]
+        }
+      }
+  }

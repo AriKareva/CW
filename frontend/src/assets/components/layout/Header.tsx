@@ -2,11 +2,11 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../store';
-import Button from '../common/Button';
+// import Button from '../common/Button';
 
 const Header: React.FC = () => {
-  const { user } = useSelector((state: RootState) => state.auth);
-  const navigate = useNavigate();
+  // const { user } = useSelector((state: RootState) => state.auth);
+  // const navigate = useNavigate();
 
   const menuItems = [
     { path: '/data-sources', label: 'Источники данных' },
@@ -17,7 +17,7 @@ const Header: React.FC = () => {
   return (
     <header className="header">
       <div className="logo">
-        <Link to="/">DB Normalizer</Link>
+        <Link to="/">Главная страница</Link>
       </div>
       {/* ВРЕМННО ДЛЯ ОТЛАДКИ */}
       {/* {user && (  */}

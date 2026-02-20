@@ -39,7 +39,7 @@ const DataSources: React.FC = () => {
 
   const openAddModal = () => {
     setEditingId(null);
-    reset({ name: '', type: 'Relational', database: '', host: '', port: 3306, username: '', password: '' });
+    reset({ name: '', type: 'Relational', database: '', host: '', port: undefined, username: '', password: '' });
     setModalOpen(true);
   };
 
@@ -101,7 +101,6 @@ const DataSources: React.FC = () => {
             <p><strong>Тип:</strong> {ds.type}</p>
             <p><strong>БД:</strong> {ds.database}</p>
             <p><strong>Хост:</strong> {ds.host}:{ds.port}</p>
-            <p><strong>Пользователь:</strong> {ds.username}</p>
             <div style={{ display: 'flex', gap: 10, marginTop: 15 }}>
               <Button variant="outline" onClick={() => handleTest(ds.id)}>Тест</Button>
               <Button variant="outline" onClick={() => openEditModal(ds)}>Редактировать</Button>
